@@ -49,6 +49,19 @@ SLOT_ROOTFS=0x800000
 The normal Buildroot flow uses the U-Boot binman-generated `u-boot.itb`; the
 FIT helper is intended only for component-level testing.
 
+## Non-XIP FIT packaging
+
+The generic packaging helpers also support a standard Linux `Image` loaded
+into PSRAM:
+
+- `tools/gen_spl_img.sh` wraps the ESP32-S31 SPL for the mask ROM.
+- `tools/gen_fit_kernel.sh` packages `Image` and the kernel DTB into a FIT.
+- `tools/gen_nor_image.sh` assembles the SPL, U-Boot FIT, kernel FIT, and
+  root filesystem according to `configs/esp32s31-layout.cfg`.
+
+The layout defaults to 16 MiB PSRAM. Pass `-m 32` to
+`tools/gen_fit_kernel.sh` for the 32 MiB board variant.
+
 ---
 
 ## Branch Strategy
